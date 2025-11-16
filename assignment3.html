@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Shop Z | Main Character Edition ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. VIBES & COLOR PALETTE (ULTRA Vibrant Gen Z Aesthetic) */
+        :root {
+            --color-primary: #EE4266;    /* Hot Pink */
+            --color-secondary: #FFD23F;  /* Electric Yellow */
+            --color-accent: #3EC1D3;     /* Aqua Teal */
+            --color-bg: #E0BBE4;         /* Soft Lavender base */
+            --color-dark-bg: #2C3E50;    /* Dark Footer Contrast */
+            --color-text-dark: #333333;
+            --color-text-light: #fefefe;
+            --color-white: #ffffff;
+            --border-radius-lg: 20px;    /* Even rounder, softer edges */
+            --shadow-pop: 0 15px 30px rgba(0, 0, 0, 0.15); /* More pronounced shadow */
+            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --gradient-main: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+            --gradient-accent: linear-gradient(45deg, var(--color-accent), #FF85A2); /* Teal to light pink */
+            --font-base: 'Montserrat', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-base);
+            background: linear-gradient(135deg, var(--color-bg), #C7B0E4); /* Soft gradient background */
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden; /* Prevent horizontal scroll from effects */
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: all 0.3s ease-in-out;
+        }
+
+        a:hover {
+            color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+
+        /* 2. HEADER: Navigation Slay */
+        #site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9); /* Frosted glass effect */
+            backdrop-filter: blur(10px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1); 
+        }
+        
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 3%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900; /* Extra bold */
+            background: var(--gradient-main);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem; /* More space */
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-link {
+            font-weight: 700;
+            color: var(--color-text-dark);
+            position: relative;
+            padding-bottom: 5px; /* Space for underline */
+        }
+
+        .nav-link::after { /* Animated underline */
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background: var(--gradient-main);
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .icon-link {
+            font-size: 1.7rem; /* Slightly larger icons */
+            transition: transform 0.2s ease-out;
+        }
+        .icon-link:hover {
+            transform: scale(1.1);
+        }
+
+        .hamburger {
+            display: none; 
+            font-size: 2.2rem; /* Larger for mobile */
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--color-primary);
+        }
+
+        /* 3. General Layout & Buttons */
+        main {
+            padding: 3rem 3%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section {
+            padding: 5rem 0; /* Even more spacing */
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 3rem; /* Huge titles */
+            font-weight: 900;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: var(--gradient-main);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .btn {
+            padding: 1rem 2.2rem;
+            border-radius: 50px; 
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: none;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15); /* Stronger button shadow */
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before { /* Animated background on hover */
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-accent); /* Different gradient for hover */
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-main);
+            color: var(--color-white);
+        }
+        
+        .btn-primary:hover {
+            color: var(--color-dark-bg); /* Text changes color on hover for contrast */
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+            transform: translateY(-3px);
+        }
+        
+        .btn-login {
+            background: var(--gradient-accent); /* Unique gradient for login */
+            color: var(--color-white);
+        }
+        
+        .btn-login:hover {
+            color: var(--color-dark-bg);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+            transform: translateY(-3px);
+        }
+
+        /* 4. Auth Forms - Radiant & Interactive */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            gap: 5rem; /* More separation */
+            margin-top: 3rem;
+        }
+
+        .auth-form {
+            background: rgba(255, 255, 255, 0.9); /* Glassmorphism card */
+            backdrop-filter: blur(15px);
+            padding: 3.5rem; /* More internal padding */
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-pop);
+            width: 100%;
+            max-width: 480px;
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle border for glass effect */
+        }
+        .auth-form h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-main);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+        }
+
+        .auth-form label {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: var(--color-text-dark);
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 1.2rem;
+            margin-top: 0.6rem;
+            margin-bottom: 1.8rem;
+            border: 2px solid #ddd;
+            border-radius: 10px; /* Softer input fields */
+            box-sizing: border-box;
+            transition: all 0.3s ease-in-out;
+            background-color: rgba(255, 255, 255, 0.7); /* Light transparent fill */
+        }
+        
+        .auth-form input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px rgba(var(--color-primary), 0.2); /* Focus glow */
+            outline: none;
+        }
+        
+        .error-message {
+            display: block;
+            color: var(--color-secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: -1.5rem;
+            margin-bottom: 1.8rem;
+        }
+        
+        /* 5. Dashboard Features Grid - Next-Level Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem; /* More space between cards */
+            text-align: center;
+        }
+        
+        .dashboard-item {
+            background: rgba(255, 255, 255, 0.9); /* Glassmorphism card */
+            backdrop-filter: blur(10px);
+            padding: 3rem; /* More padding */
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-light);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            color: var(--color-text-dark);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-item::before { /* Subtle overlay gradient on hover */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top left, rgba(var(--color-primary), 0.1), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+            pointer-events: none;
+        }
+
+        .dashboard-item:hover::before {
+            opacity: 1;
+        }
+
+        .dashboard-item:hover {
+            transform: translateY(-10px) scale(1.02); /* More pronounced float and slight scale */
+            box-shadow: var(--shadow-pop);
+        .dashboard-item h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-main);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+            margin-bottom: 1rem;
+        }
+        
+        .dashboard-item p {
+            font-weight: 500;
+            color: #555;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem;
+            text-align: center;
+            background-color: var(--color-dark-bg);
+            color: var(--color-white);
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 4rem;
+        }
+        footer p {
+            margin: 0;
+            color: #bbb;
+        }
+
+        /* 6. Responsive Magic */
+        @media (max-width: 992px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .nav-link {
+                font-size: 0.95rem;
+            }
+            .section-title {
+                font-size: 2.5rem;
+            }
+            .auth-container {
+                gap: 2rem;
+                flex-wrap: wrap;
+            }
+            .auth-form {
+                max-width: 90%;
+            }
+            .dashboard-grid {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%; 
+                left: 0;
+                width: 100%;
+                background: var(--color-white);
+                box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+                padding: 1rem 0;
+                gap: 0;
+                border-top: 1px solid #eee;
+            }
+            
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-link {
+                display: block;
+                padding: 0.8rem 0;
+                border-bottom: 1px solid #eee;
+                font-weight: 600;
+                color: var(--color-text-dark);
+            }
+            .nav-link::after { display: none; } /* Hide underline for mobile menu items */
+            .nav-link:hover { background-color: #f9f9f9; }
+
+
+            .nav-links.open {
+                display: flex;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .auth-container {
+                flex-direction: column;
+                gap: 3rem;
+            }
+            .auth-form {
+                max-width: 100%;
+                padding: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+            .btn {
+                padding: 0.8rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="site-header">
+        <nav class="nav-bar">
+            <div class="logo">E-Shop Z</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#products" class="nav-link">Fresh Drops</a></li>
+                <li><a href="#contact" class="nav-link">Hit Our Line</a></li>
+                <li><a href="#about" class="nav-link">The Manifest</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#wishlist-section" aria-label="Wishlist" class="icon-link">💖</a>
+                <a href="#cart" aria-label="Shopping Cart" class="icon-link">🛒</a>
+                <a href="#auth" class="btn btn-login">Login/Sign Up ✨</a>
+                <button class="hamburger" aria-label="Toggle navigation">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h1 class="section-title">Your Style. Your Vibe. Your Shop. 💫</h1>
+            <p style="text-align: center; font-weight: 500; color: #555; max-width: 700px; margin: 0 auto 3rem auto;">**Main character energy, delivered.** Discover exclusive drops, trending fashion, and the tech that defines your aesthetic. No gatekeeping here.</p>
+            <div style="text-align: center;">
+                <a href="#products" class="btn btn-primary">SHOP THE VIBE NOW</a>
+            </div>
+        </section>
+
+        <section id="products">
+            <h2 class="section-title">✨ Fresh Drops: Don't Walk, RUN!</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-item">
+                    <h3>Aura LED Desk Lamp</h3>
+                    <p>Light up your space with **aesthetic hues**. Perfect for content creation.</p>
+                    <button class="btn btn-primary">ADD TO CART</button>
+                </div>
+                <div class="dashboard-item">
+                    <h3>Retro Tech Hoodie</h3>
+                    <p>Vintage vibes meets modern comfort. **Oversized & iconic.**</p>
+                    <button class="btn btn-primary">ADD TO CART</button>
+                </div>
+                <div class="dashboard-item">
+                    <h3>Cloud Slippers</h3>
+                    <p>**Walk on air.** The ultimate comfort flex for home or subtle errands.</p>
+                    <button class="btn btn-primary">ADD TO CART</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="auth" style="background: linear-gradient(135deg, #FFC0CB, #ADD8E6); border-radius: var(--border-radius-lg); padding: 5rem 3%;">
+            <h2 class="section-title" style="color: var(--color-text-dark); -webkit-text-fill-color: initial;">Unlock Your Potential ✨</h2>
+            <div class="auth-container">
+                <form id="login-form" class="auth-form">
+                    <h3>Welcome Back!</h3>
+                    <label for="login-email">Your Email</label>
+                    <input type="email" id="login-email" required placeholder="name@email.com">
+
+                    <label for="login-password">Your Secret Pass</label>
+                    <input type="password" id="login-password" required placeholder="********">
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">LET'S GET IT</button>
+                    <p style="font-size: 0.95rem; text-align: center; margin-top: 1.5rem; color: #666;">Forgot your login code? **No cap, we got you.**</p>
+                </form>
+
+                <form id="registration-form" class="auth-form">
+                    <h3>New Here? Join the Fam!</h3>
+                    
+                    <label for="reg-name">Your Vibe Name</label>
+                    <input type="text" id="reg-name" required pattern="[A-Za-z\s]+" title="Name must contain letters only." placeholder="Enter your full name">
+                    
+                    <label for="reg-email">Email (Your Digital ID)</label>
+                    <input type="email" id="reg-email" required placeholder="your.email@example.com">
+                    <span id="email-error" class="error-message"></span>
+                    
+                    <label for="reg-password">Create Password (8+ Chars, 1+ Number)</label>
+                    <input type="password" id="reg-password" required minlength="8" title="Minimum 8 characters, must include a number." placeholder="Secure Password">
+                    <span id="password-error" class="error-message"></span>
+                    
+                    <label for="reg-confirm-password">Confirm That Password</label>
+                    <input type="password" id="reg-confirm-password" required placeholder="Confirm Password">
+                    <span id="confirm-error" class="error-message"></span>
+                    
+                    <button type="submit" class="btn btn-login" style="width: 100%;">FLEX ACCOUNT NOW!</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="customer-dashboard">
+            <h2 class="section-title">Your Command Center 🕹️</h2>
+            <div class="dashboard-grid">
+                <a href="/user/orders" class="dashboard-item">
+                    <h3>📦 My Hauls</h3>
+                    <p>**Track your glow-up gear** and past purchases. Stay informed.</p>
+                </a>
+                
+                <a href="#wishlist-section" class="dashboard-item">
+                    <h3>💖 Dream Board</h3>
+                    <p>Items you're **manifesting** into your life. Shop later.</p>
+                </a>
+                
+                <a href="/user/reviews" class="dashboard-item">
+                    <h3>✍️ Drop The Hot Take</h3>
+                    <p>Share your honest reviews and **influence the fam.**</p>
+                </a>
+                
+                <a href="#contact" class="dashboard-item">
+                    <h3>🗣️ Let's Chat</h3>
+                    <p>**Need assistance?** Our team is here to support your journey.</p>
+                </a>
+                
+                <a href="/reporting" class="dashboard-item">
+                    <h3>🚨 Red Flag Zone</h3>
+                    <p>Report issues, sus behavior, or **anything not on brand.**</p>
+                </a>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">Hit Our Line 📞</h2>
+            <form class="auth-form" style="max-width: 600px; margin: auto;">
+                <h3 style="text-align: center;">Got Questions? We Have Answers.</h3>
+                <label for="contact-name">Your Full Name</label>
+                <input type="text" id="contact-name" name="name" required placeholder="What should we call you?">
+
+                <label for="contact-email">Your Best Email</label>
+                <input type="email" id="contact-email" name="email" required placeholder="Where can we reach you?">
+
+                <label for="contact-message">Spill The Tea...</label>
+                <textarea id="contact-message" name="message" rows="6" required placeholder="Tell us everything."></textarea>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">SEND THE VIBE</button>
+            </form>
+        </section>
+
+        <section id="about">
+            <h2 class="section-title">The E-Shop Z Manifesto 📜</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto; font-weight: 500; color: #555;">**E-Shop Z is the main event.** We're curating a world where your online shopping is more than just transactions—it's an **experience, a discovery, a mood.** We stand for authenticity, innovation, and connecting you with the coolest products before they even trend. **This is your platform to shine.**</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 E-Shop Z. All rights reserved. Powered by Pure Vibe. ✨</p>
+    </footer>
+
+    <script>
+        // 1. Mobile Navigation Toggle - For Real
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            const isOpen = navLinks.classList.contains('open');
+            hamburger.innerHTML = isOpen ? '✕' : '☰'; 
+            hamburger.setAttribute('aria-expanded', isOpen);
+        });
+
+        // 2. Registration Form Input Validation - No Cap
+        document.getElementById('registration-form').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+            let isValid = true;
+            
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = ''); // Clear previous errors
+
+            // 2.1. Email Format Check
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('email-error').textContent = 'Nah, this email isn\'t it. Try again.';
+                isValid = false;
+            }
+
+            // 2.2. Password Match Check
+            if (password !== confirmPassword) {
+                document.getElementById('confirm-error').textContent = 'Passwords don\'t match. That\'s a red flag.';
+                isValid = false;
+            }
+            
+            // 2.3. Password Complexity (8 chars + one number)
+            const passwordComplexityRegex = /\d/;
+            if (password.length < 8) {
+                 document.getElementById('password-error').textContent = 'Password needs at least 8 characters. Stay safe!';
+                 isValid = false;
+            } else if (!passwordComplexityRegex.test(password)) {
+                document.getElementById('password-error').textContent = 'Spice it up with a number!';
+                isValid = false;
+            }
+
+            // Final Submission
+            if (isValid) {
+                alert("Account Created! Welcome to the fam! 🎉");
+                this.reset(); // Clear the form
+            }
+        });
+        
+        // 3. Login form placeholder - Let's Get It
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            alert("Logging you in! Get ready to shop. 🛍️"); 
+            // In a real app, this would send credentials to backend for authentication
+        });
+    </script>
+
+</body>
+</html>
