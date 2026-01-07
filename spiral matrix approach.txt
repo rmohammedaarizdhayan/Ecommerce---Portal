@@ -1,0 +1,5 @@
+spiral matrix
+1.add first row or first element of matrix
+2.append last elements of all other lists in order
+3.add reverse of last list or row
+4.append first element of all rows  - in reverse
